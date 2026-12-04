@@ -22,3 +22,18 @@ export function whatsappGeneralUrl(text?: string): string {
     "Merhaba, Yeni Adatepe Nakliyat lojistik hizmetleri hakkında bilgi almak istiyorum.";
   return `https://wa.me/${whatsappNumber()}?text=${encodeURIComponent(message)}`;
 }
+
+/** Admin → driver: open WhatsApp chat with a prefilled job offer. */
+export function whatsappNotifyDriverUrl(
+  phoneDigits: string,
+  job: Job,
+): string {
+  const digits = phoneDigits.replace(/[^\d]/g, "");
+  const message = [
+    "Merhaba, Yeni Adatepe Nakliyat’tan yazıyoruz.",
+    "Kayıtlı istikametinize uygun açık sevkiyat:",
+    jobSummary(job),
+    "Uygunsanız dönüş yapın.",
+  ].join("\n");
+  return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
+}

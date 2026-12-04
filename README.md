@@ -21,7 +21,8 @@ Open [http://127.0.0.1:3000](http://127.0.0.1:3000)
 
 - Landing: `/`
 - Open jobs: `/acik-sevkiyatlar`
-- Admin: `/admin` (password from `ADMIN_PASSWORD`, default `ADATEPE-ADMIN`)
+- Driver registry: `/sofor-kayit` (phone, vehicle type, destination)
+- Admin: `/admin` (password from `ADMIN_PASSWORD`, default `ADATEPE-ADMIN`) — lists drivers; “Şoförlere bildir” opens WhatsApp chats for destination/vehicle matches
 
 Unset `DATABASE_URL` on this VM so local runs use PGlite, not another shared database.
 

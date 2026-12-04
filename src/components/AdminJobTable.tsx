@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AdminJobForm } from "@/components/AdminJobForm";
+import { JobNotifyPanel } from "@/components/JobNotifyPanel";
 import type { Job } from "@/lib/jobs";
 
 type Props = {
@@ -12,6 +13,7 @@ type Props = {
 export function AdminJobTable({ jobs }: Props) {
   const router = useRouter();
   const [editing, setEditing] = useState<Job | null>(null);
+  const [notifying, setNotifying] = useState<Job | null>(null);
   const [pendingId, setPendingId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -112,6 +114,13 @@ export function AdminJobTable({ jobs }: Props) {
                         </button>
                         <button
                           type="button"
+                          className="btn btn-outline btn-xs"
+                          onClick={() => setNotifying(job)}
+                        >
+                          Şoförlere bildir
+                        </button>
+                        <button
+                          type="button"
                           className="btn btn-xs"
                           style={{ background: "#7f1d1d", color: "white" }}
                           disabled={busy}
@@ -167,6 +176,10 @@ export function AdminJobTable({ jobs }: Props) {
             </div>
           </div>
         </div>
+      ) : null}
+
+      {notifying ? (
+        <JobNotifyPanel job={notifying} onClose={() => setNotifying(null)} />
       ) : null}
     </>
   );

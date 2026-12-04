@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 const links = [
   { href: "/#hakkimizda", label: "Hakkımızda" },
   { href: "/galeri", label: "Galeri" },
+  { href: "/sofor-kayit", label: "Şoför kaydı" },
   { href: "/iletisim", label: "İletişim" },
 ];
 

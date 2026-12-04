@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { AdminDriverTable } from "@/components/AdminDriverTable";
 import { AdminJobForm } from "@/components/AdminJobForm";
 import { AdminJobTable } from "@/components/AdminJobTable";
 import { isAdminAuthenticated } from "@/lib/auth";
+import { listAllDrivers } from "@/lib/drivers";
 import { listAllJobs } from "@/lib/jobs";
 
 export const metadata: Metadata = {
@@ -17,7 +19,7 @@ export default async function AdminPage() {
     redirect("/admin/login");
   }
 
-  const jobs = await listAllJobs();
+  const [jobs, drivers] = await Promise.all([listAllJobs(), listAllDrivers()]);
 
   return (
     <main className="min-h-screen bg-[#f4f5f8] pb-16">
@@ -28,6 +30,9 @@ export default async function AdminPage() {
             <h1 className="display text-2xl text-white">Açık sevkiyat yönetimi</h1>
           </div>
           <div className="flex flex-wrap gap-2">
+            <Link href="/sofor-kayit" className="btn btn-ghost btn-sm">
+              Şoför kaydı
+            </Link>
             <Link href="/acik-sevkiyatlar" className="btn btn-ghost btn-sm">
               Canlı liste
             </Link>
@@ -61,6 +66,23 @@ export default async function AdminPage() {
           </div>
 
           <AdminJobTable jobs={jobs} />
+        </section>
+
+        <section className="border border-[#00215b]/10 bg-white p-6">
+          <div className="mb-4 flex items-end justify-between gap-3">
+            <div>
+              <h2 className="display text-2xl text-[var(--navy)]">
+                Kayıtlı şoförler
+              </h2>
+              <p className="mt-1 text-sm text-[var(--steel)]">
+                İstikamete çıkan işlerde “Şoförlere bildir” ile eşleşen numaralara
+                WhatsApp açılır.
+              </p>
+            </div>
+            <p className="text-sm text-[var(--steel)]">{drivers.length} kayıt</p>
+          </div>
+
+          <AdminDriverTable drivers={drivers} />
         </section>
       </div>
     </main>

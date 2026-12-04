@@ -26,6 +26,9 @@ export function SiteFooter() {
             <Link className="hover:text-[#f45905]" href="/acik-sevkiyatlar">
               Açık Sevkiyatlar
             </Link>
+            <Link className="hover:text-[#f45905]" href="/sofor-kayit">
+              Şoför kaydı
+            </Link>
             <Link className="hover:text-[#f45905]" href="/galeri">
               Galeri
             </Link>
